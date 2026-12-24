@@ -18,7 +18,7 @@ Nix installs things; the dotfiles configure them. The Neovim and tmux configs ar
 | `dev.nix` | git, direnv + nix-direnv, CLI tools, language servers and formatters for Zed and Neovim |
 | `gui-apps.nix` | Alacritty, Firefox, Chromium, Zed, JetBrains Mono Nerd Font |
 | `util.nix` | Neovim, tmux, stow, ripgrep, fd, bat, eza, glow and other CLI utilities |
-| `fun.nix` | cava, cmatrix, fastfetch |
+| `fun.nix` | cava, cmatrix, fastfetch, asciiquarium, astroterm, cbonsai, genact, pipes |
 
 Project toolchains (Python, Node, Rust, including rust-analyzer and rustfmt) belong in each project's `flake.nix` and load through direnv.
 

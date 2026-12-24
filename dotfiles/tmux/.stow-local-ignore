@@ -1,0 +1,3 @@
+# Docs that stow should not link into ~ (this replaces stow's default list)
+^/README.*
+^/keybindings\.md
