@@ -2,6 +2,16 @@
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
+vim.g.mapleader = " "
+
+-- options
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.undofile = true
+vim.opt.signcolumn = "yes"
+vim.opt.scrolloff = 8
 vim.opt.showmode = false
 
 -- use spaces for indentation. tab = 2 spaces
@@ -27,26 +37,45 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+local prettier = { "prettierd", "prettier", stop_after_first = true }
+
 require("lazy").setup({
-  "itchyny/lightline.vim",
-  "dense-analysis/ale",
-  "elzr/vim-json",
+  -- ui
+  { "nvim-lualine/lualine.nvim", dependencies = { "nvim-tree/nvim-web-devicons" }, opts = {} },
+  { "lewis6991/gitsigns.nvim", opts = {} },
+  { "folke/which-key.nvim", opts = {} },
+  { "nvim-tree/nvim-tree.lua", dependencies = { "nvim-tree/nvim-web-devicons" }, opts = {} },
+  { "ibhagwan/fzf-lua", dependencies = { "nvim-tree/nvim-web-devicons" }, opts = {} },
 
-  { "nvim-tree/nvim-tree.lua", opts = {} },
+  -- lsp & completion
+  "neovim/nvim-lspconfig",
+  { "folke/lazydev.nvim", ft = "lua", opts = {} }, -- teaches lua_ls the vim API
+  { "saghen/blink.cmp", version = "1.*", opts = {} },
 
+  -- formatting
   {
     "stevearc/conform.nvim",
     opts = {
       formatters_by_ft = {
         lua = { "stylua" },
-        -- Conform will run multiple formatters sequentially
-        python = { "isort", "black" },
-        -- You can customize some of the format options for the filetype (:help conform.format)
+        python = { "ruff_organize_imports", "ruff_format" },
         rust = { "rustfmt", lsp_format = "fallback" },
-        -- Conform will run the first available formatter
-        javascript = { "prettierd", "prettier", stop_after_first = true },
+        javascript = prettier,
+        javascriptreact = prettier,
+        typescript = prettier,
+        typescriptreact = prettier,
       },
       format_on_save = { timeout_ms = 1000 },
     },
   },
 })
+
+vim.lsp.enable({ "lua_ls", "basedpyright", "ruff", "rust_analyzer", "ts_ls" })
+vim.diagnostic.config({ virtual_text = true })
+
+-- keymaps
+local map = vim.keymap.set
+map("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "Toggle file tree" })
+map("n", "<leader>f", "<cmd>FzfLua files<cr>", { desc = "Find files" })
+map("n", "<leader>/", "<cmd>FzfLua live_grep<cr>", { desc = "Live grep" })
+map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
